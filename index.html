@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="简洁、快速的多功能单位与进制转换工具" />
+    <title>换算一下 - 多功能单位转换</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#" aria-label="换算一下首页">
+        <span class="brand-mark" aria-hidden="true">⇄</span>
+        <span>换算一下</span>
+      </a>
+      <span class="header-note">快速 · 准确 · 无广告</span>
+    </header>
+
+    <main class="app-shell">
+      <aside class="category-panel" aria-label="转换类型">
+        <p class="panel-label">转换类型</p>
+        <nav id="categoryNav" class="category-nav"></nav>
+      </aside>
+
+      <section class="converter" aria-labelledby="converterTitle">
+        <div class="converter-heading">
+          <div>
+            <p id="converterEyebrow" class="eyebrow">常用换算</p>
+            <h1 id="converterTitle">长度转换</h1>
+          </div>
+          <button id="clearButton" class="text-button" type="button">清空</button>
+        </div>
+
+        <div class="conversion-row">
+          <div class="field-group">
+            <label for="fromValue">数值</label>
+            <input id="fromValue" class="value-input" type="text" inputmode="decimal" autocomplete="off" value="1" />
+            <label class="sr-only" for="fromUnit">源单位</label>
+            <select id="fromUnit" class="unit-select"></select>
+          </div>
+
+          <button id="swapButton" class="swap-button" type="button" title="交换单位" aria-label="交换单位">⇄</button>
+
+          <div class="field-group result-group">
+            <div class="field-label-row">
+              <label for="toValue">结果</label>
+              <button id="copyButton" class="copy-button" type="button">复制</button>
+            </div>
+            <output id="toValue" class="value-output" aria-live="polite">100</output>
+            <label class="sr-only" for="toUnit">目标单位</label>
+            <select id="toUnit" class="unit-select"></select>
+          </div>
+        </div>
+
+        <p id="formulaHint" class="formula-hint"></p>
+        <div id="quickResults" class="quick-results" aria-label="常见单位换算结果"></div>
+      </section>
+    </main>
+
+    <footer>
+      <span>所有计算均在本地完成</span>
+      <span>支持键盘输入与科学计数法</span>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
